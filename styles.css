@@ -1,0 +1,121 @@
+:root {
+  color-scheme: light dark;
+  --bg: #f4f1ea;
+  --card: #ffffff;
+  --ink: #2b2b2b;
+  --muted: #6b6b6b;
+  --line: #e2ddd2;
+  --accent: #c77b1f;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #1c1b18;
+    --card: #26241f;
+    --ink: #ece7dd;
+    --muted: #a9a49a;
+    --line: #3a372f;
+    --accent: #e8a54c;
+  }
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: flex-start;
+  padding: 2rem 1rem;
+  background: var(--bg);
+  color: var(--ink);
+  font-family: system-ui, "Segoe UI", Roboto, sans-serif;
+  line-height: 1.45;
+}
+
+.card {
+  width: 100%;
+  max-width: 34rem;
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: 0.75rem;
+  padding: 1.75rem 2rem;
+  box-shadow: 0 2px 12px rgb(0 0 0 / 0.08);
+}
+
+h1 { margin: 0; font-size: 1.6rem; }
+.subtitle { margin: 0.25rem 0 1.25rem; color: var(--muted); }
+
+.controls { margin-bottom: 1.5rem; }
+
+.controls label {
+  display: block;
+  font-size: 0.85rem;
+  color: var(--muted);
+  margin-bottom: 0.15rem;
+}
+
+input, button {
+  font: inherit;
+  padding: 0.4rem 0.6rem;
+  border-radius: 0.4rem;
+  border: 1px solid var(--line);
+  background: var(--bg);
+  color: var(--ink);
+}
+
+input[type="date"] { margin-bottom: 1rem; }
+
+.location {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: end;
+  gap: 0.5rem;
+  margin-top: 0.5rem;
+}
+
+#coordForm {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: end;
+  gap: 0.4rem;
+}
+
+#coordForm label { width: 100%; }
+#lat { width: 7.5rem; }
+#lon { width: 7.5rem; }
+
+button {
+  cursor: pointer;
+  background: var(--accent);
+  border-color: var(--accent);
+  color: #fff;
+  font-weight: 600;
+}
+button:hover { filter: brightness(1.08); }
+
+#status { color: var(--accent); font-size: 0.9rem; min-height: 1.2em; margin: 0.75rem 0 0; }
+.location-info { color: var(--muted); font-size: 0.9rem; margin: 0.25rem 0 0; }
+
+#results table {
+  width: 100%;
+  border-collapse: collapse;
+}
+#results th, #results td {
+  text-align: left;
+  padding: 0.55rem 0.25rem;
+  border-bottom: 1px solid var(--line);
+}
+#results td {
+  font-variant-numeric: tabular-nums;
+  font-size: 1.15rem;
+  text-align: right;
+}
+
+.daylength { color: var(--muted); margin-top: 0.75rem; }
+
+footer {
+  margin-top: 1.5rem;
+  font-size: 0.78rem;
+  color: var(--muted);
+}

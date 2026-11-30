@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>SunLight — sunrise, sunset &amp; nautical twilight</title>
+  <link rel="manifest" href="manifest.webmanifest">
+  <meta name="theme-color" content="#c77b1f">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <main class="card">
+    <h1>☀️ SunLight</h1>
+    <p class="subtitle">Sunrise, sunset and nautical twilight times in Finnish local time</p>
+
+    <section class="controls">
+      <label for="date">Date</label>
+      <input type="date" id="date">
+
+      <div class="location">
+        <button id="useMyLocation" type="button">Use my location</button>
+        <form id="coordForm">
+          <label for="lat">Latitude</label>
+          <input type="number" id="lat" step="any" min="-90" max="90" placeholder="e.g. 60.17" required>
+          <label for="lon">Longitude</label>
+          <input type="number" id="lon" step="any" min="-180" max="180" placeholder="e.g. 24.94" required>
+          <button type="submit">Set &amp; remember</button>
+        </form>
+      </div>
+
+      <p id="status" role="status"></p>
+      <p id="locationInfo" class="location-info"></p>
+    </section>
+
+    <section id="results" aria-live="polite"></section>
+
+    <footer>
+      Times are shown in Finnish local time (Europe/Helsinki, DST-aware).
+      Calculated in your browser; typical accuracy ±1–2 minutes.
+      Sunrise/sunset use the standard refraction-corrected altitudes; nautical twilight is when the
+      centre of the sun is at −12°.
+    </footer>
+  </main>
+
+  <script src="sun.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
